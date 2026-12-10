@@ -2,341 +2,275 @@
 
 # Libft
 
-## Description
+**42 Lisboa · Rank 0 · Individual project**  
+**Completed:** 8 May 2024  
+**Final grade:** 125% (100% mandatory + 25% bonus)
 
-**Libft** is the first core project of the 42 curriculum. Its goal is to rebuild a personal C library from scratch by reimplementing a selection of standard C library functions and by creating additional utility functions that will be reused in future projects.
+## Overview
 
-This project is designed to strengthen the fundamentals of low-level programming in C, including:
+Libft is the first project of the 42 Common Core. It consists of building a reusable static C library by reimplementing standard library functions, developing additional utilities and implementing a generic singly linked list API.
 
-- pointer manipulation
-- memory handling
-- string processing
-- dynamic allocation
-- data structure design
-- code organization in modular source files
-- compiling and archiving code into a static library
+The library contains 43 functions: 34 mandatory functions and nine linked list functions, which formed the bonus part of the project in 2024. The resulting archive, `libft.a`, is intended to provide reusable building blocks for subsequent C projects.
 
-The final result is a static library named `libft.a` containing a collection of general-purpose functions. These functions are intended to serve as a reusable toolbox throughout the rest of the curriculum.
+The main learning objectives are pointer manipulation, byte-level memory operations, string processing, dynamic memory management, data structures, function pointers, modular programming and the compilation and linking of static libraries.
 
-According to the project subject, the library must be written in C, compiled with `-Wall -Wextra -Werror`, archived with `ar`, and delivered with a `Makefile`, a header file, and all source files at the root of the repository.
+## Library contents
 
----
+### Part I — Libc reimplementations (23 functions)
 
-## Project Goals
+These functions aim to reproduce the documented behaviour of their original counterparts, using the `ft_` prefix.
 
-The main objectives of this project are:
+| Category | Functions |
+| --- | --- |
+| Character classification | `ft_isalpha`, `ft_isdigit`, `ft_isalnum`, `ft_isascii`, `ft_isprint` |
+| Character conversion | `ft_toupper`, `ft_tolower` |
+| Memory operations | `ft_memset`, `ft_bzero`, `ft_memcpy`, `ft_memmove`, `ft_memchr`, `ft_memcmp` |
+| String operations | `ft_strlen`, `ft_strlcpy`, `ft_strlcat`, `ft_strchr`, `ft_strrchr`, `ft_strncmp`, `ft_strnstr`, `ft_strdup` |
+| Numeric conversion and allocation | `ft_atoi`, `ft_calloc` |
 
-- to understand how common libc functions work internally
-- to reimplement them without relying on the original implementations
-- to write safe and reusable C code
-- to handle memory allocation carefully and avoid leaks
-- to build a personal foundation library for future 42 projects
+### Part II — Additional utilities (11 functions)
 
-This project is not only about reproducing existing behaviour, but also about learning how C works under the hood through practice. The subject explicitly presents Libft as a foundational project that helps students understand standard functions by implementing them themselves.
+| Category | Functions |
+| --- | --- |
+| String manipulation | `ft_substr`, `ft_strjoin`, `ft_strtrim`, `ft_split` |
+| Numeric conversion | `ft_itoa` |
+| Callback-based string operations | `ft_strmapi`, `ft_striteri` |
+| File descriptor output | `ft_putchar_fd`, `ft_putstr_fd`, `ft_putendl_fd`, `ft_putnbr_fd` |
 
----
+### Bonus — Singly linked lists (9 functions)
 
-## Detailed Library Description
-
-The library created for this project is a **custom static C library** that groups together several categories of utility functions.
-
-### 1. Libc Reimplementations
-
-The first part of the library consists of reimplementations of classic libc functions. These functions keep the expected behaviour of the originals, but use the `ft_` prefix.
-
-Included functions:
-
-- `ft_isalpha`
-- `ft_isdigit`
-- `ft_isalnum`
-- `ft_isascii`
-- `ft_isprint`
-- `ft_strlen`
-- `ft_memset`
-- `ft_bzero`
-- `ft_memcpy`
-- `ft_memmove`
-- `ft_strlcpy`
-- `ft_strlcat`
-- `ft_toupper`
-- `ft_tolower`
-- `ft_strchr`
-- `ft_strrchr`
-- `ft_strncmp`
-- `ft_memchr`
-- `ft_memcmp`
-- `ft_strnstr`
-- `ft_atoi`
-- `ft_calloc`
-- `ft_strdup`
-
-These functions cover character classification, memory operations, string traversal, comparisons, searches, conversions, and allocation utilities. They form the low-level base of the library. The subject also specifies that these functions must match the behaviour of the originals and must not rely on external functions, except where explicitly allowed such as `malloc()` for `ft_calloc` and `ft_strdup`.
-
-### 2. Additional Utility Functions
-
-The second part expands the library with useful helpers that are not part of the standard libc in the same form, but are extremely valuable for later projects.
-
-Included functions:
-
-- `ft_substr`
-- `ft_strjoin`
-- `ft_strtrim`
-- `ft_split`
-- `ft_itoa`
-- `ft_strmapi`
-- `ft_striteri`
-- `ft_putchar_fd`
-- `ft_putstr_fd`
-- `ft_putendl_fd`
-- `ft_putnbr_fd`
-
-These functions make string manipulation and output handling much easier. They introduce more advanced topics such as substring extraction, string concatenation, trimming character sets, splitting strings into arrays, integer-to-string conversion, functional-style string iteration, and writing to file descriptors.
-
-### 3. Linked List Functions
-
-The third part of the project introduces a linked list API based on the following structure:
+The linked list API uses a generic content pointer and a link to the next node:
 
 ```c
 typedef struct s_list
 {
-	void *content;
-	struct s_list *next;
-} t_list;
+    void            *content;
+    struct s_list   *next;
+}                   t_list;
 ```
 
-Included linked list functions:
+| Category | Functions |
+| --- | --- |
+| Node creation | `ft_lstnew` |
+| Insertion | `ft_lstadd_front`, `ft_lstadd_back` |
+| Traversal | `ft_lstsize`, `ft_lstlast` |
+| Resource cleanup | `ft_lstdelone`, `ft_lstclear` |
+| Callback-based operations | `ft_lstiter`, `ft_lstmap` |
 
-- `ft_lstnew`
-- `ft_lstadd_front`
-- `ft_lstsize`
-- `ft_lstlast`
-- `ft_lstadd_back`
-- `ft_lstdelone`
-- `ft_lstclear`
-- `ft_lstiter`
-- `ft_lstmap`
+The `void *` content pointer allows nodes to reference different types of data. Callbacks allow the caller to define how contents are processed, transformed or released. Node allocation and content ownership must be managed separately.
 
-This part teaches dynamic data structure manipulation, node traversal, insertion, deletion, iteration, and list transformation. Because the `content` field is a `void *`, the list is generic and can store different types of data, which makes it flexible and reusable in later projects. The subject explicitly includes this linked list module as part of the library design.
+## Implementation highlights
 
----
+- **Memory operations:** byte-level copying, comparison, searching and initialization, including direction-aware copying in `ft_memmove` to handle overlapping regions.
+- **Dynamic memory management:** allocation-size calculation, allocation failure checks and cleanup of partially allocated strings in `ft_split`.
+- **Numeric representation:** decimal parsing and formatting, handling integer boundary values in the target environment, and detecting multiplication overflow in `ft_calloc`.
+- **Callbacks:** configurable string and list operations using function pointers, including in-place and out-of-place transformations.
+- **Unix I/O:** writing characters, strings and integers to caller-supplied file descriptors through `write()`.
+- **Modular design:** reusable functions, private `static` helpers, a shared public header and separate compilation into a static archive.
 
-## Technical Constraints
+## Repository structure and technical constraints
 
-This project must respect several important technical rules:
+All source files are located at the root of the repository:
 
-- all source files must be placed at the root of the repository
-- global variables are forbidden
-- helper functions should be declared `static` when their scope is limited to one file
-- every `.c` file must compile with `-Wall -Wextra -Werror`
-- the library must be created with `ar`
-- `libtool` is forbidden
-- the final library must be named `libft.a`
-- memory leaks are not tolerated
-- the project must follow the 42 Norm
+```text
+libft/
+├── Makefile
+├── README.md
+├── libft.h
+└── ft_*.c
+```
 
-The subject also notes that some functions such as `strlcpy`, `strlcat`, and `bzero` may not be available by default on some glibc systems during testing, which is why comparisons with system implementations may sometimes require BSD compatibility headers and flags.
+The project was developed under 42 constraints: compilation with `-Wall -Wextra -Werror`, adherence to the 42 Norm, no global variables, restrictions on external functions, and the use of `ar` rather than `libtool` to create `libft.a`. Avoiding memory leaks was also an explicit project requirement. Helper functions with file-local scope are declared `static`.
 
----
+The archive and object files are generated during compilation; they are not required as source files.
 
-## Instructions
+## Build and usage
 
-### Repository contents
-
-At minimum, the project should include:
-
-- `Makefile`
-- `libft.h`
-- `ft_*.c`
-- the generated `libft.a`
-
-### Compilation
-
-To compile the library:
+Requirements: a Unix-like development environment with a C compiler (`cc`), Make and `ar`.
 
 ```bash
+git clone https://github.com/hugo-mar/libft.git
+cd libft
 make
 ```
 
-This should generate:
+To include the nine bonus functions:
 
 ```bash
-libft.a
+make bonus
 ```
 
-### Available Makefile rules
+| Command | Description |
+| --- | --- |
+| `make` / `make all` | Build the mandatory library from a clean state. |
+| `make bonus` | Build the library with the mandatory and bonus functions. |
+| `make clean` | Remove object files, keeping the archive. |
+| `make fclean` | Remove object files and the archive. |
+| `make re` | Clean and rebuild the mandatory library. |
 
-The subject requires the following rules:
+After building the bonus version, `make all` does not remove the bonus objects from the archive. Use `make re` to rebuild the mandatory-only version.
+
+To use the library in another C program, include `libft.h` and link against `libft.a`. For an example saved as `main.c` in the repository root:
 
 ```bash
-make
-make all
-make clean
-make fclean
-make re
+cc -Wall -Wextra -Werror main.c -I. -L. -lft -o example
+./example
 ```
 
-Typical usage:
-
-```bash
-make        # builds libft.a
-make clean  # removes object files
-make fclean # removes object files and libft.a
-make re     # rebuilds everything
-```
-
-### Using the library in another C project
-
-To use `libft.a` in your own project, include the header and link the library when compiling:
-
-```bash
-cc main.c -L. -lft -I.
-```
-
-Example:
-
-```c
-#include "libft.h"
-
-int	main(void)
-{
-	ft_putendl_fd("Hello from libft!", 1);
-	return (0);
-}
-```
-
-Compile example:
-
-```bash
-cc main.c -L. -lft -I. -o test
-./test
-```
-
-### Notes
-
-- The library is static, so it is linked at compile time.
-- Some functions allocate memory dynamically, so the caller is responsible for freeing returned memory when needed.
-- Linked list functions require careful memory management, especially when deleting nodes or clearing lists.
-
----
-
-## Example Use Cases
+## Examples
 
 ### String handling
 
 ```c
-char	*name;
-char	*msg;
+#include "libft.h"
 
-name = ft_substr("Hello, world!", 7, 5);
-msg = ft_strjoin("Name: ", name);
-ft_putendl_fd(msg, 1);
-free(name);
-free(msg);
+int main(void)
+{
+    char *name;
+    char *message;
+
+    name = ft_substr("Hello, world!", 7, 5);
+    if (!name)
+        return (1);
+    message = ft_strjoin("Name: ", name);
+    free(name);
+    if (!message)
+        return (1);
+    ft_putendl_fd(message, 1);
+    free(message);
+    return (0);
+}
 ```
+
+Output: `Name: world`
 
 ### Splitting strings
 
 ```c
-char	**parts;
-int		i;
+#include "libft.h"
 
-parts = ft_split("42:Libft:C", ':');
-i = 0;
-while (parts[i])
+int main(void)
 {
-	ft_putendl_fd(parts[i], 1);
-	free(parts[i]);
-	i++;
+    char    **parts;
+    size_t  i;
+
+    parts = ft_split("42:Libft:C", ':');
+    if (!parts)
+        return (1);
+    i = 0;
+    while (parts[i])
+    {
+        ft_putendl_fd(parts[i], 1);
+        free(parts[i]);
+        i++;
+    }
+    free(parts);
+    return (0);
 }
-free(parts);
 ```
 
-### Linked list creation
+Each string is printed on a separate line. The caller frees both the individual strings and the array of pointers.
+
+### Callback-based transformation
 
 ```c
-t_list	*node1;
-t_list	*node2;
+#include "libft.h"
 
-node1 = ft_lstnew("first");
-node2 = ft_lstnew("second");
-ft_lstadd_back(&node1, node2);
+static char uppercase(unsigned int index, char c)
+{
+    (void)index;
+    return ((char)ft_toupper(c));
+}
+
+int main(void)
+{
+    char *result;
+
+    result = ft_strmapi("Hello, world!", uppercase);
+    if (!result)
+        return (1);
+    ft_putendl_fd(result, 1);
+    free(result);
+    return (0);
+}
 ```
 
----
+Output: `HELLO, WORLD!`. The original string is not modified.
 
-## Why This Library Matters
+### Linked lists (requires `make bonus`)
 
-Libft becomes a base dependency for many future 42 projects. Instead of rewriting the same helpers again and again, this library provides a tested and reusable toolkit.
+```c
+#include "libft.h"
 
-It is also an important milestone because it develops habits that matter in real C programming:
+static void keep_content(void *content)
+{
+    (void)content;
+}
 
-- writing functions with clear responsibility
-- respecting strict prototypes and expected behaviour
-- managing heap memory correctly
-- thinking about edge cases
-- building reusable code instead of one-off solutions
+int main(void)
+{
+    t_list *head;
+    t_list *second;
 
----
+    head = ft_lstnew("first");
+    if (!head)
+        return (1);
+    second = ft_lstnew("second");
+    if (!second)
+    {
+        ft_lstclear(&head, keep_content);
+        return (1);
+    }
+    ft_lstadd_back(&head, second);
+    ft_putnbr_fd(ft_lstsize(head), 1);
+    ft_putchar_fd('\n', 1);
+    ft_lstclear(&head, keep_content);
+    return (0);
+}
+```
 
-## Testing
+Output: `2`. The callback does not free the string literals, which were not dynamically allocated. `ft_lstclear` releases the nodes and sets the head pointer to `NULL`.
 
-This repository may include personal test files during development, but only the required project files should be considered part of the final submission.
+## Development and testing
 
-Useful things to test:
+The project was developed on Linux using Visual Studio Code, `cc`, Make and `ar`. I consulted manual pages to understand the expected behaviour of the original functions.
 
-- null pointers where relevant
-- empty strings
-- zero-length allocations
-- overlapping memory areas for `ft_memmove`
-- boundary values for `ft_atoi` and `ft_itoa`
-- linked list deletion and cleanup paths
-- memory leak checks with tools such as `valgrind`
+My validation workflow included:
 
----
+- Small function-specific test programs, including comparisons with original library functions.
+- Tests targeting boundary values, truncated strings, overlapping memory regions, delimiters and allocation-size overflow.
+- Debugging using `printf`, Valgrind and occasional use of GDB.
+- External test suites: libftTester and libft-war-machine. I submitted the project after both test suites passed.
+- Norminette to check compliance with the 42 coding standard.
+- Submission through the school's Git repository.
 
-## Resources
+The source files retain commented-out test programs in 18 of the 43 implementation files. These are development examples, not an automated test suite. The original test snippets remain in the source files as historical material.
 
-### Official / Classic References
+The project received 125% in its original evaluation. This result reflects the academic assessment at the time, rather than a guarantee of exhaustive correctness on every input or platform.
 
-- 42 project subject for **Libft**
-- manual pages (`man`) for the original libc functions
-- The Open Group / POSIX documentation
-- GNU C Library documentation
-- BSD manual pages for functions such as `strlcpy` and `strlcat`
-- Brian W. Kernighan and Dennis M. Ritchie, *The C Programming Language*
-- Beej’s Guides for C memory and pointer fundamentals
-- `malloc(3)`, `free(3)`, `write(2)`, and other Unix manual pages
+## Official 42 project classification
 
-### Recommended topics to study
+**Description:** This project is your very first project as a learner at 42. You will need to recode a few functions from the C standard library, as well as some other utility functions that you will use throughout your whole curriculum.
 
-- pointers and pointer arithmetic
-- memory layout in C
-- null-terminated strings
-- static libraries and the `ar` command
-- file descriptors
-- linked lists
-- dynamic memory management and leak prevention
+**Keywords:** Unix logic
 
-### AI Usage
+**Skills:** Algorithms & AI · Imperative programming · Rigor
 
-AI was used as a **support tool**, not as a substitute for implementation work.
+These are the official curriculum categories, not a claim that the project implements artificial intelligence.
 
-It was used for:
+## References and further reading
 
-- clarifying the README structure and wording
-- improving documentation quality and readability
-- reviewing English phrasing
-- helping organise function groups and explain their role in the library
-- summarising the project requirements from the subject
+- 42 Libft project subject.
+- Unix manual pages, including `malloc(3)`, `free(3)` and `write(2)`.
+- The Open Group POSIX documentation and GNU C Library documentation.
+- BSD manual pages for functions such as `strlcpy` and `strlcat` (availability depends on the system and libc version).
+- Brian W. Kernighan and Dennis M. Ritchie, *The C Programming Language*.
+- Beej's Guide to C Programming.
 
-AI was **not** used as a blind source of final code. The goal of the project is to understand and implement the functions independently, especially because this project is part of the foundational phase of the 42 curriculum, where reasoning, peer learning, and genuine understanding are emphasised. This approach is consistent with the AI guidance included in the project subject.
+## AI-assisted learning
 
----
+During development, I used ChatGPT to clarify C concepts, discuss algorithms and implementation choices, review code, interpret errors and understand diagnostic output, particularly from Valgrind. The tool also helped me explore examples and understand the build process. AI assistance was later used to revise this README.
 
-## Final Notes
+## Project status
 
-Libft is a foundational project focused on building a personal C library from scratch. More than just a collection of utility functions, it is an exercise in understanding core programming concepts deeply enough to recreate them with confidence.
-
-This library is meant to grow into a practical tool for the rest of the curriculum and a strong first step in mastering C.
- 
-
+This repository preserves the implementation submitted and evaluated in 2024. It is a foundational academic project intended for learning and reuse within the 42 curriculum, not a production replacement for the C standard library. Further technical improvements are planned separately from the original submission.
